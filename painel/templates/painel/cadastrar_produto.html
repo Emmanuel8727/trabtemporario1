@@ -1,0 +1,41 @@
+<form method="POST">
+    {% csrf_token %}
+    
+    <div>
+        <label>Nome do Produto:</label>
+        <input type="text" name="nome" required>
+    </div>
+    
+    <div>
+        <label>Descrição:</label>
+        <textarea name="descricao" required></textarea>
+    </div>
+    
+    <div>
+        <label>Preço:</label>
+        <input type="number" step="0.01" name="preco" required>
+    </div>
+    
+    <!-- Novo campo de Categoria -->
+    <div>
+        <label>Categoria:</label>
+        <select name="categoria" required>
+            <option value="eletronicos">Eletrônicos</option>
+            <option value="vestuario">Vestuário</option>
+            <option value="alimentos">Alimentos</option>
+            <option value="outros">Outros</option>
+        </select>
+    </div>
+
+    <ul>
+        {% for produto in produtos %}
+          <li>
+            {{ produto.nome }} 
+            <!-- Link que chama a rota que criamos -->
+            
+          </li>
+        {% endfor %}
+      </ul>
+    
+    <button type="submit">Salvar Produto</button>
+</form>
